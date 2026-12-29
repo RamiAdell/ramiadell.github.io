@@ -1,0 +1,69 @@
+/* Nodes and wires, shared by the architecture lab and the project sheets. Materials match the 3D model. */
+.dg { position: relative; height: 480px; --wire: #4b505d; --wire-on: var(--ceramic); --back: #0d0f12; --code: linear-gradient(#282c34, #1e2127); --code-ink: var(--ink); --code-top: #3c414c; --code-lip: #08090b; }
+.dg.tall { height: calc(var(--rows, 5) * 86px); }
+.dg svg { position: absolute; inset: 0; overflow: visible; }
+.dg .nodes { position: absolute; inset: 0; }
+
+.node {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; padding: 0 9px 2px; border: 0; border-radius: 4px; text-align: center;
+  background: var(--code); color: var(--code-ink); box-shadow: inset 0 1px 0 var(--code-top), inset 0 -3px 0 var(--code-lip), 0 0 0 1px #000;
+  font-size: .9375rem; line-height: 1.12; font-weight: 580; font-stretch: 92%; transition: opacity .3s, scale .3s; cursor: default; user-select: none; -webkit-user-select: none;
+}
+.node b { font-weight: inherit; }
+.tall .node { font-size: .8125rem; font-stretch: 88%; padding-inline: 5px; }
+.node.fresh { opacity: 0; }
+.node.out { opacity: 0; scale: .8; pointer-events: none; }
+.node.client { background: none; color: var(--code-ink); box-shadow: inset 0 0 0 1.5px var(--wire-on); }
+/* Three platters with light between them, like the database in the model. */
+.node.store { color: #101114; background: linear-gradient(#efefed 0 7px, var(--acc) 7px 9px, var(--ceramic) 9px calc(100% - 10px), var(--acc) calc(100% - 10px) calc(100% - 8px), var(--ceramic-2) calc(100% - 8px)); box-shadow: 0 0 0 1px #000; border-radius: 5px; }
+.node.core, .node.cache { background: linear-gradient(#ff5a26, #f7430c); color: var(--on-acc); box-shadow: inset 0 1px 0 #ff9068, inset 0 -3px 0 #a82a03, 0 0 0 1px #000; }
+.node.port { background: var(--back); color: var(--code-ink); box-shadow: inset 0 0 0 1.5px var(--acc); padding-bottom: 0; }
+.node.fn { background: none; color: var(--code-ink); box-shadow: none; border: 1.5px dashed #6a7080; font: 500 .75rem/1.1 var(--mono); font-stretch: 78%; transition: background-color .5s, border-color .5s; }
+.node.fn.marked, .node.fn.hit { background: #2a2e37; border-style: solid; border-color: var(--acc); }
+/* Black and closed: other people's systems do not open. */
+.node.ext { background: #040405; color: var(--soft); box-shadow: inset 0 0 0 1px #343843, 0 0 0 1px #000; }
+.node.ext::after { content: ""; position: absolute; left: 10px; bottom: 6px; width: 20px; height: 3px; background: var(--acc); }
+.node.queue, .node.bus { background: var(--code); }
+.node.queue { padding-bottom: 13px; }
+.node.queue::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 7px; height: 5px; border-radius: 3px; background: repeating-linear-gradient(90deg, var(--acc) 0 11px, transparent 11px 15px, var(--ceramic) 15px 26px, transparent 26px 30px); opacity: .9; }
+.node.bus { background: linear-gradient(#ff5a26, #f7430c); color: var(--on-acc); box-shadow: inset 0 1px 0 #ff9068, inset 0 -3px 0 #a82a03, 0 0 0 1px #000; }
+.node.ghost { opacity: .34; }
+.node.log { flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 9px 12px; background: var(--back); color: var(--code-ink); box-shadow: inset 0 0 0 1.5px var(--ceramic); }
+.cells { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.cells span { padding: 8px 9px 9px; border-radius: 3px; background: var(--ceramic); color: #101114; font: 500 .6875rem/1 var(--mono); font-stretch: 78%; animation: append .5s var(--ease); }
+.cells span:nth-child(n+2) { background: linear-gradient(90deg, var(--acc) 3px, var(--ceramic) 3px); padding-left: 12px; }
+@keyframes append { from { transform: translateX(-24px); opacity: 0; } }
+
+.node.lit { outline: 2px solid var(--acc-2); outline-offset: 3px; }
+.node.down { background-image: repeating-linear-gradient(135deg, #1b1d23 0 6px, #040405 6px 12px); }
+.node.down::after { background: #3a3e49; }
+.node.hit { animation: hit .75s var(--ease); }
+@keyframes hit { 0% { outline: 2px solid var(--acc); outline-offset: 0; filter: brightness(1.35); } 100% { outline: 2px solid #ff481000; outline-offset: 11px; } }
+.node.waiting::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 3px; background: var(--acc); transform-origin: 0 50%; animation: waiting 1.5s linear both; }
+@keyframes waiting { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.mark {
+  position: absolute; left: 50%; bottom: -10px; translate: -50% 0; padding: 4px 7px 5px; border-radius: 3px; white-space: nowrap; pointer-events: none;
+  background: var(--back); color: var(--code-ink); box-shadow: 0 0 0 1.5px var(--acc); font-style: normal; font-size: .75rem; line-height: 1; font-weight: 560; opacity: 0; scale: .7; transition: opacity .25s, scale .35s var(--ease);
+}
+.marked .mark { opacity: 1; scale: 1; }
+
+.wire { fill: none; stroke: var(--wire); stroke-width: 1.5; transition: stroke .3s; }
+.wire.ghost { opacity: .35; }
+.wire.res { stroke: #8a909c; }
+.wire.req { stroke: var(--wire-on); }
+.wire.err { stroke: var(--acc); stroke-dasharray: 3 5; }
+.wire.evt { stroke: var(--acc); }
+.tip { fill: none; stroke: #8a909c; stroke-width: 1.8; }
+.tip.on { stroke: var(--acc-2); }
+.tall .mark { bottom: -15px; }
+.breaker { fill: var(--back); stroke: var(--acc); stroke-width: 1.5; }
+.bound { fill: #ffffff05; stroke: #30343d; stroke-width: 1; }
+.bound.warm { fill: #ff48100a; stroke: #5b2a1a; }
+.bound.hot { fill: #ff481014; stroke: #8f3414; }
+.bound.hex { fill: #ff48100d; stroke: var(--acc); stroke-width: 1.5; }
+.labels text { fill: var(--mute); font: 520 13px var(--sans); font-stretch: 88%; stroke: var(--back); stroke-width: 7px; stroke-linejoin: round; paint-order: stroke; }
+.tall .labels text { font-size: 12px; }
+.packet circle { fill: #fff; }
+.packet.res circle { fill: var(--back); stroke: var(--wire-on); stroke-width: 2; }
+.packet.evt rect { fill: var(--acc); stroke: var(--back); stroke-width: 1.5; }
+.packet.err path { fill: none; stroke: var(--acc); stroke-width: 3; }

@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rami Adel, Backend Engineer</title>
+<meta name="description" content="Rami Adel is a Python backend engineer in Egypt. APIs, databases, queues and the infrastructure under them, with an interactive 3D system you can send requests through.">
+<link rel="canonical" href="https://ramiadel.com/v2/">
+<meta name="theme-color" content="#08090B">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="Rami Adel Shawky">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramiadel.com/v2/">
+<meta property="og:site_name" content="Rami Adel">
+<meta property="og:title" content="Rami Adel, Backend Engineer">
+<meta property="og:description" content="Building systems. Not just endpoints. Send a request through an interactive model of a backend and explore twelve architectures.">
+<meta property="og:image" content="https://ramiadel.com/v2/saql/generated/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D model of a small distributed system: gateway, servers, database, cache, message broker and workers, joined by glowing orange traces.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="saql/generated/icon.png">
+<link rel="apple-touch-icon" href="saql/generated/icon.png">
+<link rel="preload" href="fonts/hubot-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="saql/generated/hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/diagram.css">
+<link rel="stylesheet" href="css/lab.css">
+<link rel="stylesheet" href="css/design.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/toolbox.css">
+<link rel="stylesheet" href="css/principles.css">
+<link rel="stylesheet" href="css/journey.css">
+<link rel="stylesheet" href="css/contact.css">
+<script>
+  // Entrances hide content only once scripts are known to run, and give it back if they fail to load.
+  document.documentElement.classList.add('js');
+  window.bootTimer = setTimeout(() => document.documentElement.classList.remove('js'), 6000);
+</script>
+<script type="module" src="js/main.js"></script>
+<link rel="modulepreload" href="js/core/dom.js">
+<link rel="modulepreload" href="js/core/ticker.js">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rami Adel Shawky",
+  "alternateName": "Rami Adel",
+  "jobTitle": "Backend Engineer",
+  "url": "https://ramiadel.com/v2/",
+  "email": "mailto:rami.adel.shawky@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
+  "worksFor": { "@type": "Organization", "name": "Capgemini" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "Arab Open University" },
+  "knowsAbout": ["Python", "Django", "FastAPI", "PostgreSQL", "Redis", "RabbitMQ", "Celery", "Docker", "Kubernetes", "AWS", "Software architecture"],
+  "sameAs": ["https://github.com/RamiAdell", "https://www.linkedin.com/in/ramiadell"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-right" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 10h13M11 5l5 5-5 5"/></g>
+    <g id="i-out" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 15 15 5M7 5h8v8"/></g>
+    <g id="i-down" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M10 3v11M5 10l5 5 5-5M4 18h12"/></g>
+    <g id="i-play"><path fill="currentColor" d="M6 4l10 6-10 6z"/></g>
+    <g id="i-pause"><path fill="currentColor" d="M5 4h3.6v12H5zM11.4 4H15v12h-3.6z"/></g>
+    <g id="i-next" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 4l6 6-6 6"/></g>
+    <g id="i-prev" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M13 4l-6 6 6 6"/></g>
+    <g id="i-again" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M16 10a6 6 0 1 1-2-4.5M14.500 2v4h-4"/></g>
+    <g id="i-close" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M5 5l10 10M15 5L5 15"/></g>
+    <g id="i-menu" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M3 7h14M3 13h14"/></g>
+    <g id="i-copy" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M7 7h9v9H7zM4 13V4h9"/></g>
+    <g id="i-check" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="square"><path d="M4 10.500l4 4 8-9"/></g>
+  </defs>
+</svg>
+
+<header class="bar" id="bar">
+  <a class="name" href="#system" aria-label="Rami Adel, back to top">Rami Adel</a>
+  <nav id="nav" aria-label="Sections">
+    <ul>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#system-design">System design</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#toolbox">Toolbox</a></li>
+      <li><a href="#principles">Principles</a></li>
+      <li><a href="#journey">Journey</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <span class="wire" aria-hidden="true"><i></i><b></b></span>
+  </nav>
+  <div class="side">
+    <a class="key small light" href="../assets/Rami%20Adel.pdf" download>CV <svg class="fall" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-down"/></svg></a>
+    <button class="key small icon menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 01 · The system: first screen, then the same model as an explorer -->
+<section class="system" id="system" aria-labelledby="hero-title">
+  <div class="stage" id="stage">
+    <img class="poster" id="poster" src="saql/generated/hero.webp" width="1500" height="900" alt="" fetchpriority="high">
+    <canvas id="scene" tabindex="0" role="img" aria-label="3D model of a small distributed system. Drag or use the arrow keys to turn it. The buttons that follow open each component."></canvas>
+    <div class="tags" id="tags" role="group" aria-label="Components of the model"></div>
+  </div>
+
+  <div class="hero wrap">
+    <div class="hero-text">
+      <p class="who"><strong>Rami Adel</strong><span>Backend Engineer</span></p>
+      <h1 id="hero-title"><span>Building systems.</span> <span>Not just endpoints.</span></h1>
+      <p class="lead">I engineer backend systems that turn complex problems into reliable software.</p>
+      <div class="cta">
+        <a class="key solid" href="#explore">Explore my systems <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-right"/></svg></a>
+        <a class="key" href="#projects">View projects</a>
+        <a class="key" href="#contact">Let’s connect</a>
+      </div>
+    </div>
+    <dl class="status">
+      <div><dt>System status</dt><dd id="status" class="live">Operational</dd></div>
+      <div><dt>Role</dt><dd>Backend Engineer</dd></div>
+      <div><dt>Focus</dt><dd>System architecture</dd></div>
+      <div><dt>Now</dt><dd>Associate Software Engineer, Capgemini</dd></div>
+      <div><dt>Certified</dt><dd>CKAD, AWS Cloud Practitioner</dd></div>
+    </dl>
+  </div>
+
+  <div class="explorer wrap" id="explore">
+    <div class="console">
+      <h2 id="explore-title">Follow a request.</h2>
+      <p class="hint">This is a model of the kind of system I build. Send a request through it, or open any part to see what it does.</p>
+      <div class="requests" id="requests" role="radiogroup" aria-label="Request to send"></div>
+      <div class="trace" id="trace">
+        <p class="call"><code id="call">GET /products/42</code><output id="result"></output></p>
+        <ol class="spans" id="spans"></ol>
+        <p class="say" id="say"></p>
+        <div class="controls">
+          <button class="key small icon" type="button" id="step-back" aria-label="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="key small icon" type="button" id="play" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button class="key small icon" type="button" id="step-next" aria-label="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <span class="label" id="count"></span>
+        </div>
+      </div>
+      <p class="label model-note">A model, not a live system. Timings are illustrative.</p>
+    </div>
+    <div class="slot" id="slot"></div>
+    <aside class="inspector" id="inspector" aria-label="Component details" hidden></aside>
+  </div>
+</section>
+
+<!-- 02 · Architecture lab -->
+<section class="section lab" id="architecture" aria-labelledby="lab-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="title rise" id="lab-title">Architecture is more than code.</h2>
+      <p class="intro rise">Twelve architectures, one feature: placing an order. Pick one and watch the same request take a different route. Then break the payment provider and see who notices.</p>
+    </div>
+    <div class="bank" id="bank" role="radiogroup" aria-label="Architecture"></div>
+    <div class="bench" id="bench">
+      <div class="board">
+        <div class="board-head">
+          <h3 id="arch-name"></h3>
+          <label class="switch"><input type="checkbox" id="fault" role="switch"><span class="track" aria-hidden="true"></span>Payment provider times out</label>
+        </div>
+        <div class="diagram" id="arch-diagram"></div>
+        <ul class="legend" aria-hidden="true">
+          <li><i class="d-req"></i>Request</li><li><i class="d-evt"></i>Event or message</li><li><i class="d-res"></i>Response or data</li><li><i class="d-err"></i>Failure</li>
+        </ul>
+      </div>
+      <div class="walk">
+        <ol id="arch-steps" class="steps"></ol>
+        <div class="controls">
+          <button class="key small icon" type="button" id="arch-back" aria-label="Previous step"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="key small icon" type="button" id="arch-play" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-pause"/></svg></button>
+          <button class="key small icon" type="button" id="arch-next" aria-label="Next step"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="spec" id="spec" aria-live="polite"></div>
+    <p class="combine rise">These answer different questions, so they combine. A modular monolith can be hexagonal inside and still publish events. Choosing one is rarely the whole decision.</p>
+  </div>
+  <noscript><p class="wrap intro">The architecture diagrams are interactive and need JavaScript. Everything else on this page works without it.</p></noscript>
+</section>
+
+<!-- 03 · System design -->
+<section class="section design" id="system-design" aria-labelledby="design-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="title rise" id="design-title">Think in systems.</h2>
+      <p class="intro rise">Twelve small simulations of the ideas I reach for when one server is no longer enough. They are running now, and each has something to press.</p>
+    </div>
+    <div id="sims"></div>
+  </div>
+</section>
+
+<!-- 04 · Projects -->
+<section class="section projects" id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="title rise" id="projects-title">Systems I’ve worked on.</h2>
+      <p class="intro rise">Five systems: what each one had to solve, how it is put together, and which part of it is mine.</p>
+    </div>
+
+    <article class="sheet" id="poultrysync">
+      <header>
+        <h3>PoultrySync</h3>
+        <p class="what">AgriTech platform for poultry operations</p>
+        <p class="label">Python Backend Engineer, January to October 2026</p>
+      </header>
+      <figure class="drawing" data-project="poultrysync"><figcaption>Simplified to module level. Internals are confidential.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>A poultry business is a chain. Grandparent flocks supply breeders, breeders supply the hatchery, and the hatchery supplies broilers and layers. Every stage has its own rules and records, and management needs reports that cut across all of them.</dd></div>
+        <div><dt>Architecture</dt><dd>One Django platform split into business modules: Hatchery, Breeders, GrandParents, Broilers and Layers among them. Django REST Framework serves the API, Django Admin serves the back office, MySQL stores the data, Docker packages it.</dd></div>
+        <div><dt>My part</dt><dd><ul>
+          <li>REST APIs and business logic across seven core modules, some of them new.</li>
+          <li>Django Admin dashboards with multi-parameter filtering.</li>
+          <li>Reporting and data-mining features built with product managers.</li>
+        </ul></dd></div>
+        <div><dt>Hard part</dt><dd>A report needs data from several modules at once, while each module keeps its own rules.</dd></div>
+        <div><dt>Decisions</dt><dd>Reusable aggregation logic for cross-module reports, instead of a new query for each one. Extending Django Admin, instead of building a second back office.</dd></div>
+      </dl>
+      <p class="tech"><span>Python</span><span>Django</span><span>Django REST Framework</span><span>MySQL</span><span>Docker</span></p>
+    </article>
+
+    <article class="sheet" id="blackcat">
+      <header>
+        <h3>Black Cat Store</h3>
+        <p class="what">Multi-vendor marketplace</p>
+        <p class="label">Freelance</p>
+        <p class="go"><a class="link" href="https://blkcatagnc.store/" target="_blank" rel="noopener">Visit the store</a></p>
+      </header>
+      <figure class="drawing" data-project="blackcat"><figcaption>Point at a part to see what it does.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Many vendors sell through one store. Each has to be verified, charged and supported, and the price of a product changes with the options and the quantity a customer picks.</dd></div>
+        <div><dt>Architecture</dt><dd>Django and DRF over PostgreSQL, with JWT authentication. Celery and Redis take the work that should not block a request.</dd></div>
+        <div><dt>My part</dt><dd><ul>
+          <li>Vendor onboarding: approval, document verification, commissions and tiered subscriptions.</li>
+          <li>A dynamic pricing engine behind a real-time API.</li>
+          <li>An admin dashboard for vendors, order lifecycle and live analytics.</li>
+          <li>Chat tied to an order, with attachments, plus notifications by email, SMS and push.</li>
+        </ul></dd></div>
+        <div><dt>Hard part</dt><dd>Prices combine property-based additions with quantity-tiered discounts, and the customer sees the total change while choosing.</dd></div>
+        <div><dt>Decisions</dt><dd>Prices are calculated by an API, so the rules live in one place. Conversations belong to an order, so support never has to ask which one.</dd></div>
+        <div><dt>Result</dt><dd>Live at blkcatagnc.store. The code is private.</dd></div>
+      </dl>
+      <p class="tech"><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span><span>JWT</span><span>Docker</span></p>
+    </article>
+
+    <article class="sheet" id="nexmedia">
+      <header>
+        <h3>NexMediaAI</h3>
+        <p class="what">AI video captioning and translation, by subscription</p>
+        <p class="label">Freelance</p>
+        <p class="go"><a class="link" href="https://www.nexmediaai.com/" target="_blank" rel="noopener">Visit the platform</a></p>
+      </header>
+      <figure class="drawing" data-project="nexmedia"><figcaption>Point at a part to see what it does.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Media tools are heavy and each fails in its own way. One stuck video job should not take accounts, billing or the other tools down with it.</dd></div>
+        <div><dt>Architecture</dt><dd>Django handles accounts and subscriptions and fronts a set of independent Flask services, one per tool. They talk over REST, and NGINX terminates HTTPS.</dd></div>
+        <div><dt>My part</dt><dd><ul>
+          <li>Split the platform into services with REST APIs between them.</li>
+          <li>Service discovery and circuit breakers on the calls between services.</li>
+          <li>PayPal and Paymob subscriptions driven by webhooks.</li>
+          <li>Containers on a VPS behind NGINX, with HTTPS.</li>
+        </ul></dd></div>
+        <div><dt>Hard part</dt><dd>The payment provider knows first whether a subscription is active. The platform only hears about it by webhook.</dd></div>
+        <div><dt>Decisions</dt><dd>One service per tool, so a failing tool cannot cascade. Django for the product, Flask for the tools: each framework where it fits.</dd></div>
+        <div><dt>Result</dt><dd>Live at nexmediaai.com. The code is private.</dd></div>
+      </dl>
+      <p class="tech"><span>Django</span><span>Flask</span><span>PostgreSQL</span><span>Docker</span><span>NGINX</span><span>PayPal</span><span>Paymob</span><span>CI/CD</span></p>
+    </article>
+
+    <article class="sheet" id="banking">
+      <header>
+        <h3>Banking API</h3>
+        <p class="what">Secure fintech backend, open source</p>
+        <p class="label">Personal project</p>
+        <p class="go"><a class="link" href="https://github.com/RamiAdell/secure-fintech-banking-api" target="_blank" rel="noopener">Read the source</a></p>
+      </header>
+      <figure class="drawing" data-project="banking"><figcaption>The containers in <code>local.yml</code>, without the mail catcher.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Moving money takes more than a valid login. It needs identity checks, staff approval, a second factor, and something watching for odd patterns.</dd></div>
+        <div><dt>Architecture</dt><dd>Nine containers in Docker Compose. NGINX fronts a Django API on PostgreSQL. RabbitMQ carries tasks to a Celery worker, Redis keeps their results, Celery Beat runs the schedule and Flower watches it.</dd></div>
+        <div><dt>My part</dt><dd><ul>
+          <li>JWT authentication, one-time codes by email, and account lockout after repeated failures.</li>
+          <li>KYC review by an account executive before an account is activated.</li>
+          <li>Transfers in three steps: details, security question, emailed code.</li>
+          <li>Daily interest and suspicious-activity scans as background jobs.</li>
+        </ul></dd></div>
+        <div><dt>Hard part</dt><dd>Some of the work is slow or periodic, like PDF statements and pattern scans, and none of it may hold up a request.</dd></div>
+        <div><dt>Decisions</dt><dd>RabbitMQ for tasks and Redis for results, each doing what it is good at. Roles are permission classes, so every endpoint states who may call it.</dd></div>
+        <div><dt>Result</dt><dd>The full source is on GitHub.</dd></div>
+      </dl>
+      <p class="tech"><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>Celery</span><span>RabbitMQ</span><span>Redis</span><span>NGINX</span><span>Docker Compose</span></p>
+    </article>
+
+    <article class="sheet" id="bigrs">
+      <header>
+        <h3>BIGRS</h3>
+        <p class="what">Cloud platform on AWS EKS, run from Git</p>
+        <p class="label">Team of six, ITI, November 2025</p>
+        <p class="go"><a class="link" href="https://github.com/BIGRS-ITI" target="_blank" rel="noopener">Read the source</a></p>
+      </header>
+      <figure class="drawing" data-project="bigrs"><figcaption>How a commit reaches the cluster.</figcaption></figure>
+      <dl class="facts">
+        <div><dt>Problem</dt><dd>Take an ordinary task manager and run it the way a production team would: repeatable infrastructure, no manual deploys, and no single zone to lose.</dd></div>
+        <div><dt>Architecture</dt><dd>Terraform builds a VPC across three availability zones, EKS, RDS for MySQL, and ECR. Argo CD then installs everything else from Git, in ordered sync waves.</dd></div>
+        <div><dt>My part</dt><dd><ul>
+          <li>Jenkins: installed by hand-run modules first, then moved under Argo CD as code.</li>
+          <li>The pipeline that builds images and pushes them to ECR.</li>
+          <li>Ingress for the exposed apps, and a Compose stack for local testing.</li>
+        </ul></dd></div>
+        <div><dt>Hard part</dt><dd>Argo CD deploys what is in Git, but a new image tag only exists after a build.</dd></div>
+        <div><dt>Decisions</dt><dd>Image Updater commits the new tag back to Git, so Git stays the source of truth. Secrets stay in AWS Secrets Manager and are synced in. The backend scales between 2 and 10 pods at 70% CPU.</dd></div>
+        <div><dt>Result</dt><dd>Infrastructure code, pipeline and manifests are all public.</dd></div>
+      </dl>
+      <p class="tech"><span>AWS EKS</span><span>Terraform</span><span>Argo CD</span><span>Jenkins</span><span>Kubernetes</span><span>MySQL</span><span>Redis</span><span>Node.js</span></p>
+    </article>
+
+    <aside class="aside rise">
+      <h3>And one without a backend</h3>
+      <p>Job Hunter builds LinkedIn searches for every role and country you pick. It is a single HTML file: no server, no accounts, and your setup saves back into the file itself. It did not need a backend, so I did not build one. It has 30+ stars on GitHub.</p>
+      <p class="pair"><a class="link" href="https://ramiadel.com/job-hunter/" target="_blank" rel="noopener">Try it</a><a class="link" href="https://github.com/RamiAdell/job-hunter" target="_blank" rel="noopener">Source</a></p>
+    </aside>
+  </div>
+</section>
+
+<!-- 05 · Toolbox -->
+<section class="section toolbox" id="toolbox" aria-labelledby="toolbox-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="title rise" id="toolbox-title">My engineering toolbox.</h2>
+      <p class="intro rise">Every tool is wired to the place I used it. Pick a category, a tool or a project and follow the cable.</p>
+    </div>
+    <div class="patch" id="patch"></div>
+  </div>
+  <noscript><p class="wrap intro">Python, Django, DRF, FastAPI, Flask, PostgreSQL, MySQL, Redis, Celery, RabbitMQ, Docker, Kubernetes, NGINX, AWS, EKS, Jenkins, Argo CD, Terraform, Ansible, LLM integration, RAG, Stripe, Paymob, PayPal.</p></noscript>
+</section>
+
+<!-- 06 · Principles -->
+<section class="principles" id="principles" aria-labelledby="principles-title">
+  <div class="pin">
+    <div class="wrap">
+      <h2 class="title" id="principles-title">How I think about engineering.</h2>
+      <canvas id="shape" aria-hidden="true"></canvas>
+      <ol id="rules">
+        <li><button type="button">Understand the problem before choosing the architecture.</button><p>Sort what is actually being asked. The structure usually shows itself.</p></li>
+        <li><button type="button">Design for maintainability.</button><p>Any piece should come out and go back without disturbing its neighbors.</p></li>
+        <li><button type="button">Keep responsibilities separated.</button><p>Plenty of links inside a module, very few between them.</p></li>
+        <li><button type="button">Make data flow predictable.</button><p>One direction, no surprises. You should be able to point at where data goes next.</p></li>
+        <li><button type="button">Treat failures as part of distributed systems.</button><p>Something is always down. The question is whether traffic finds another way.</p></li>
+        <li><button type="button">Optimize based on evidence.</button><p>Measure first. One bar is usually most of the cost, and it is rarely the one you guessed.</p></li>
+        <li><button type="button">Prefer simple solutions until complexity is justified.</button><p>One box is a perfectly good architecture until something proves otherwise.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · Journey -->
+<section class="section journey" id="journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="title rise" id="journey-title">Experience and journey.</h2>
+      <p class="intro rise">Drawn to scale, the way I would read any trace: what ran, when, and what overlapped.</p>
+    </div>
+
+    <div class="scale" id="scale" aria-hidden="true">
+      <div class="years"><span style="--a:0">2020</span><span style="--a:4">2021</span><span style="--a:16">2022</span><span style="--a:28">2023</span><span style="--a:40">2024</span><span style="--a:52">2025</span><span style="--a:64">2026</span></div>
+      <a tabindex="-1" href="#e-aou" class="run study" style="--a:0;--b:47"><b>BSc Computer Science</b><i></i></a>
+      <a tabindex="-1" href="#e-freelance" class="run" style="--a:49;--b:64"><b>Freelance</b><i></i></a>
+      <a tabindex="-1" href="#e-iti" class="run study flip" style="--a:58;--b:63"><b>ITI</b><i></i></a>
+      <a tabindex="-1" href="#e-poultrysync" class="run flip" style="--a:64;--b:73"><b>PoultrySync</b><i></i></a>
+      <a tabindex="-1" href="#e-capgemini" class="run now flip" style="--a:73;--b:76"><b>Capgemini</b><i></i></a>
+      <div class="marks"><a tabindex="-1" href="#e-certs" class="span" style="--a:52;--b:64"><b>RH124</b></a><a tabindex="-1" href="#e-certs" style="--a:64.500"><b>CKAD</b></a><a tabindex="-1" href="#e-certs" style="--a:71.500"><b>AWS</b></a></div>
+    </div>
+
+    <ol class="log">
+      <li id="e-capgemini" class="rise">
+        <p class="when">October 2026 to present</p>
+        <div><h3>Associate Software Engineer</h3><p class="where">Capgemini, hybrid</p></div>
+        <ul>
+          <li>Python REST APIs and microservices with FastAPI, Django and Flask.</li>
+          <li>LLMs and RAG pipelines integrated into applications to automate workflows.</li>
+          <li>Orchestration components for intelligent agents and automated processes.</li>
+          <li>SQL and NoSQL databases and third-party APIs connected across systems.</li>
+          <li>Deployment and maintenance on Azure, GCP and AWS.</li>
+        </ul>
+      </li>
+      <li id="e-poultrysync" class="rise">
+        <p class="when">January to October 2026</p>
+        <div><h3>Python Backend Engineer</h3><p class="where">PoultrySync, hybrid</p></div>
+        <ul>
+          <li>Backend services across seven core modules, including Hatchery, Breeders and GrandParents.</li>
+          <li>Django Admin extended with multi-parameter filtering, cross-module data mining and structured reports.</li>
+          <li>Query optimization behind reporting views, and hotfixes shipped to production.</li>
+          <li>New features with product managers, and reusable aggregation logic for cross-module reports.</li>
+        </ul>
+      </li>
+      <li id="e-freelance" class="rise">
+        <p class="when">October 2024 to January 2026</p>
+        <div><h3>Full Stack Developer</h3><p class="where">Freelance, remote</p></div>
+        <ul>
+          <li>More than four backend projects delivered: REST APIs, microservices and AI-powered platforms.</li>
+          <li>Django and Flask with PostgreSQL, Redis caching and Celery for asynchronous work.</li>
+          <li>Multi-stage Docker builds and Docker Compose deployments.</li>
+          <li>PayPal, Paymob and Stripe integrations.</li>
+        </ul>
+      </li>
+      <li id="e-iti" class="rise">
+        <p class="when">July to November 2025</p>
+        <div><h3>Python and DevOps internship</h3><p class="where">Information Technology Institute (ITI), five months full time</p></div>
+        <ul>
+          <li>Cloud-native development, infrastructure automation and container orchestration.</li>
+          <li>Applications deployed on AWS EKS with CI/CD pipelines and infrastructure as code.</li>
+          <li>Linux, Docker, Kubernetes, Jenkins, Terraform, Ansible, Helm, Prometheus, NGINX, Argo CD.</li>
+        </ul>
+      </li>
+      <li id="e-aou" class="rise">
+        <p class="when">September 2020 to July 2024</p>
+        <div><h3>BSc Computer Science</h3><p class="where">Arab Open University</p></div>
+        <ul>
+          <li>Graduation project: Tripey Travel Planner, graded A+. A Flutter app with a Flask microservices backend, predictive search and clustering.</li>
+        </ul>
+      </li>
+      <li id="e-certs" class="rise certs">
+        <p class="when">Certifications</p>
+        <ul>
+          <li><strong>AWS Certified Cloud Practitioner</strong><span>CLF-C02, August 2026</span><a class="link" href="https://www.credly.com/badges/29bda768-a32d-48ed-aaf7-08f9edbf5f97/public_url" target="_blank" rel="noopener">Verify<span class="visually-hidden"> the AWS certificate</span></a></li>
+          <li><strong>Certified Kubernetes Application Developer</strong><span>CKAD, Linux Foundation, January 2026</span><a class="link" href="https://www.credly.com/badges/137ec472-8bf9-4e1c-9115-3cb45bfca30a/" target="_blank" rel="noopener">Verify<span class="visually-hidden"> the CKAD certificate</span></a></li>
+          <li><strong>Red Hat System Administration I</strong><span>RH124, Red Hat Academy, 2025</span></li>
+        </ul>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 08 · Contact -->
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="gate" id="gate"><img src="saql/generated/gateway.webp" width="1200" height="900" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="ask">
+      <h2 class="title" id="contact-title">Have a system to build?</h2>
+      <p class="intro">Tell me what it has to do, and where it hurts today.</p>
+      <ul class="ways">
+        <li><span class="label">Email</span><a class="link" href="mailto:rami.adel.shawky@gmail.com">rami.adel.shawky@gmail.com</a><button class="key small icon" type="button" id="copy" data-copy="rami.adel.shawky@gmail.com" aria-label="Copy email address"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-copy"/></svg></button></li>
+        <li><span class="label">LinkedIn</span><a class="link" href="https://www.linkedin.com/in/ramiadell" target="_blank" rel="noopener">in/ramiadell</a></li>
+        <li><span class="label">GitHub</span><a class="link" href="https://github.com/RamiAdell" target="_blank" rel="noopener">RamiAdell</a></li>
+        <li><span class="label">Phone</span><a class="link" href="tel:+201553963637">+20 155 396 3637</a></li>
+        <li><span class="label">Location</span><span>Cairo, Egypt</span></li>
+      </ul>
+    </div>
+    <form id="form" action="https://formspree.io/f/xblnayyb" method="POST">
+      <p class="line"><code>POST /contact</code></p>
+      <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+      <label>What are you building?<textarea name="message" rows="5" required></textarea></label>
+      <button class="key solid" type="submit"><span>Send message</span> <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <p class="reply" id="reply" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Rami Adel Shawky</span>
+    <span>The 3D model is C++ geometry, drawn live in WebGL 2.</span>
+    <button class="key small" type="button" id="motion" aria-pressed="false">Pause motion</button>
+  </div>
+</footer>
+</body>
+</html>

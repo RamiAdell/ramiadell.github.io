@@ -1,0 +1,31 @@
+.toolbox { background: var(--bg); }
+.patch { position: relative; display: grid; grid-template-columns: minmax(170px, 1.05fr) 92px max-content minmax(180px, 2.4fr) minmax(250px, 1.4fr); row-gap: 16px; }
+.patch canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.patch button { position: relative; padding: 0; border: 0; background: none; text-align: left; -webkit-tap-highlight-color: transparent; transition: color .25s; }
+.cat-slot { grid-column: 1; align-self: center; }
+.patch .cat { width: 100%; padding: 6px 0; font-size: clamp(1.125rem, 1.65vw, 1.5rem); line-height: 1.08; font-weight: 680; font-stretch: 107%; letter-spacing: -.02em; color: var(--mute); }
+.tools { grid-column: 3; }
+.patch .tool { display: block; width: 100%; min-height: 27px; font-size: 1rem; line-height: 1.2; font-weight: 520; color: var(--mute); }
+.patch .hot, .patch .cat:hover, .patch .tool:hover { color: var(--ink); }
+.proofs { grid-column: 5; grid-row: 1 / span 6; }
+.proofs ul { display: grid; gap: 9px; }
+.patch .proof { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; width: 100%; min-height: 48px; align-content: center; padding: 6px 16px 8px; border-radius: 4px; background: linear-gradient(#1b1e24, #14161b); box-shadow: inset 0 1px 0 #2b2f38, inset 0 -3px 0 #050608, 0 0 0 1px #000; color: var(--mute); }
+.proof span { font-weight: 620; font-size: 1.0625rem; font-stretch: 102%; }
+.proof small { font-size: .875rem; font-stretch: 90%; }
+.patch .proof.hot { background: linear-gradient(#e6e6e4, #cfcfcc); color: #101114; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--acc), 0 0 0 1px #000; }
+.wired { grid-column: 5; grid-row: 7; margin-top: 14px; min-height: 6em; font-size: 1rem; line-height: 1.45; color: var(--soft); text-wrap: pretty; }
+.wired strong { color: var(--ink); font-weight: 660; }
+
+.patch.narrow { display: flex; flex-wrap: wrap; gap: 0; }
+.narrow::before { content: ""; order: 1; flex: 0 0 100%; }
+.narrow .cat-slot { margin: 0 6px 8px 0; }
+.narrow .tools { order: 2; flex: 0 0 38%; margin-top: 18px; display: grid; align-content: space-evenly; gap: 8px; }
+.narrow .proofs { order: 3; flex: 0 0 41%; margin: 18px 0 0 auto; }
+.narrow .wired { order: 4; flex: 1 0 100%; }
+.patch.narrow .cat { width: auto; min-height: 44px; padding: 0 14px 2px; border-radius: 4px; font-size: .9688rem; font-stretch: 98%; letter-spacing: 0; font-weight: 580; background: var(--raise); color: var(--ink); box-shadow: inset 0 1px 0 #2e323b, inset 0 -3px 0 #050608, 0 0 0 1px #000; }
+.patch.narrow .cat.hot { background: var(--ceramic); color: #101114; box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--acc), 0 0 0 1px #000; }
+.patch.narrow .tool { width: auto; min-height: 44px; padding-right: 4px; line-height: 1.15; }
+.patch.narrow .proof { padding-inline: 12px; }
+@media (min-width: 600px) { .narrow .tools { flex: 0 0 auto; } .patch.narrow .tool { width: 100%; } }
+.patch.narrow .closed { display: none; }
+@media (prefers-reduced-motion: reduce) { .patch button { transition: none; } }

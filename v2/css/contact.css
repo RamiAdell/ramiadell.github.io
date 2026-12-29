@@ -1,0 +1,30 @@
+.contact { position: relative; overflow: clip; background: var(--bg); }
+.gate { position: relative; height: 46svh; min-height: 300px; }
+.gate::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#08090b 0, #08090b00 22%, #08090b00 60%, #08090b); pointer-events: none; }
+.gate img, .gate canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; }
+.contact .wrap { position: relative; padding-block: 12px clamp(64px, 8vw, 120px); display: grid; gap: 26px clamp(28px, 3.4vw, 56px); }
+.contact .ask { display: contents; }
+.contact .title { font-size: clamp(2.6rem, 6.6vw, 6.75rem); }
+.ways li { display: grid; grid-template-columns: 84px 1fr auto; align-items: center; min-height: 50px; border-top: 1px solid var(--line-2); }
+.ways li:last-child { border-bottom: 1px solid var(--line-2); }
+.ways .link { overflow-wrap: anywhere; justify-self: start; }
+@media (max-width: 480px) { .ways li { grid-template-columns: 70px 1fr auto; } .ways .link { font-size: clamp(.875rem, 4.2vw, 1.0625rem); } }
+.ways .key.icon { width: 38px; min-height: 38px; }
+.ways .key svg { width: 17px; height: 17px; }
+.contact form { padding: 22px clamp(18px, 1.8vw, 28px) 26px; border-radius: 6px; background: #111318f2; box-shadow: inset 0 1px 0 #2e323b, 0 0 0 1px #000, 0 30px 60px -20px #000; }
+.contact .line { margin-bottom: 16px; color: var(--mute); }
+.contact label { display: block; margin-bottom: 14px; font-size: .9688rem; font-weight: 560; }
+.contact input, .contact textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 13px; border: 0; border-radius: 4px; background: #08090b; box-shadow: inset 0 0 0 1px var(--line-2); color: var(--ink); font-size: 1.0625rem; line-height: 1.4; font-weight: 420; transition: box-shadow .2s; }
+.contact textarea { resize: vertical; min-height: 104px; }
+.contact input:focus, .contact textarea:focus { outline: 0; box-shadow: inset 0 0 0 2px var(--acc-2); }
+.contact .key.solid { width: 100%; min-height: 52px; margin-top: 4px; }
+.reply { min-height: 1.45em; margin-top: 14px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.reply:empty { min-height: 0; margin: 0; }
+.reply.sent { padding: 10px 14px; border-radius: 3px; background: var(--ceramic); color: #101114; font-weight: 560; }
+@media (min-width: 1000px) {
+  .contact { min-height: 100svh; display: grid; align-items: center; }
+  .gate { position: absolute; inset: 0 0 0 50%; height: auto; }
+  .gate::after { background: linear-gradient(90deg, #08090b 0, #08090b00 46%), linear-gradient(#08090b 0, #08090b00 18%, #08090b00 82%, #08090b); }
+  .contact .wrap { grid-template: "title title title" auto "intro form room" auto "ways form room" 1fr / minmax(300px, 1fr) minmax(330px, 1.05fr) .95fr; padding-block: clamp(72px, 10vh, 128px); align-items: start; }
+  .contact .title { grid-area: title; max-width: 11ch; } .contact .intro { grid-area: intro; } .ways { grid-area: ways; } .contact form { grid-area: form; }
+}

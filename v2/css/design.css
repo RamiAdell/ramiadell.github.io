@@ -1,0 +1,30 @@
+.design { background: #0b0c0f; padding-top: clamp(56px, 6vw, 96px); }
+.sim-group { display: grid; gap: 24px clamp(28px, 3.4vw, 60px); padding-block: 0 clamp(48px, 5vw, 84px); }
+.sim-group header h3 { font-size: clamp(1.75rem, 2.5vw, 2.5rem); line-height: 1; font-weight: 700; font-stretch: 110%; letter-spacing: -.03em; text-wrap: balance; }
+.sim-group header p { margin-top: 14px; color: var(--mute); line-height: 1.45; max-width: 30ch; text-wrap: pretty; }
+@media (min-width: 1180px) { .sim-group { grid-template-columns: minmax(200px, 1fr) 4fr; } .sim-group header { position: sticky; top: calc(var(--bar) + 32px); align-self: start; } }
+.sim-grid { display: grid; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+@media (min-width: 760px) { .sim-grid { grid-template-columns: 1fr 1fr; } }
+.sim { display: flex; flex-direction: column; padding: 26px clamp(0px, 2.2vw, 34px) 28px; background: #0b0c0f; min-width: 0; }
+@media (min-width: 760px) { .sim:nth-child(odd) { padding-left: 0; } .sim:nth-child(even) { padding-right: 0; } }
+.view { position: relative; height: 236px; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.view .dg { height: 100%; --back: #0b0c0f; }
+.sim h4 { margin-top: 24px; font-size: 1.25rem; line-height: 1.15; font-weight: 680; font-stretch: 106%; letter-spacing: -.015em; }
+.sim p { margin-top: 8px; font-size: .9875rem; line-height: 1.46; color: var(--soft); max-width: 58ch; text-wrap: pretty; }
+.sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 18px; }
+.break { flex-basis: 100%; height: 0; }
+.pick { display: flex; flex-wrap: wrap; gap: 2px; }
+.pick .key { border-radius: 0; }
+.pick .key:first-child { border-radius: 4px 0 0 4px; }
+.pick .key:last-child { border-radius: 0 4px 4px 0; }
+.readout { display: block; margin-top: 16px; padding-top: 13px; min-height: 4.4em; border-top: 1px solid var(--line); font-size: .9375rem; line-height: 1.42; color: var(--ink); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+
+/* A fader, like on a mixing desk. */
+.range { display: flex; align-items: center; gap: 12px; font-size: .9375rem; font-weight: 540; }
+.range input { -webkit-appearance: none; appearance: none; width: clamp(130px, 13vw, 190px); height: 38px; margin: 0; background: none; cursor: pointer; }
+.range input::-webkit-slider-runnable-track { height: 6px; border-radius: 2px; box-shadow: inset 0 0 0 1px #000; background: linear-gradient(90deg, var(--acc) calc(var(--fill) * 100%), #2a2e37 0); }
+.range input::-moz-range-track { height: 6px; border-radius: 2px; background: linear-gradient(90deg, var(--acc) calc(var(--fill) * 100%), #2a2e37 0); }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 30px; margin-top: -12px; border-radius: 3px; background: linear-gradient(90deg, transparent 7px, var(--acc) 7px 9px, transparent 9px), var(--ceramic); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #8d8d8a, 0 0 0 1px #000; }
+.range input::-moz-range-thumb { width: 16px; height: 30px; border: 0; border-radius: 3px; background: linear-gradient(90deg, transparent 7px, var(--acc) 7px 9px, transparent 9px), var(--ceramic); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #8d8d8a; }
+@media (max-width: 600px) { .sim-controls { gap: 8px; } .pick { gap: 6px; } .pick .key, .pick .key:first-child, .pick .key:last-child { padding-inline: 11px; border-radius: 4px; font-size: .9063rem; } .sim .key.small { min-height: 42px; } }
