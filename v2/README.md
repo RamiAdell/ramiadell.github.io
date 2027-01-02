@@ -9,7 +9,6 @@ js/main.js          navigation, entrances, loading the sections one after anothe
 js/core/            helpers, the shared animation loop, the diagram drawer, the 3D scene driver
 js/data/            the content of the interactive parts
 js/sections/        one module per section
-js/sims/            the twelve system design simulations
 saql/               the 3D model: C++ source, renderer, viewer, tests
 fonts/              with their license in OFL.txt
 ```
@@ -20,13 +19,12 @@ To run it, serve the repository root with any static web server, for example `np
 
 | What | Where |
 | --- | --- |
-| Texts, projects, journey, contact details | `index.html` |
+| Texts, projects, experience, contact details | `index.html` |
 | Project drawings | `js/data/projects.js` |
-| Architecture lab | `js/data/architectures.js` |
 | Requests and components of the 3D model | `js/data/system.js` |
 | Tools and where they were used | `js/data/toolbox.js` |
 
-The journey chart counts months from September 2020 (`--a` start, `--b` end). When the last month moves, update the total of 76 in `css/journey.css` too.
+The page is short on purpose: a project gets three bullets, a job gets one sentence. Each project is a `<section class="sheet">` in `index.html` plus a drawing in `js/data/projects.js`, and the tabs are made from those sections.
 
 ## The 3D model
 
@@ -54,4 +52,4 @@ python verify.py    browser journey at 1440 and 390 px, and without WebGL     ne
 - With `prefers-reduced-motion` nothing moves by itself. Every diagram shows a finished state and the controls still work.
 - Without WebGL 2 the C++ still takes the model's place and everything else works.
 - The contact form posts to Formspree. If that fails, the text stays and an email link appears.
-- Numbers in the simulations are simulated and say so.
+- Without JavaScript the project tabs become a plain list and all text stays readable.

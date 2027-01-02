@@ -52,12 +52,10 @@ export const categories = [
   ['AI engineering', [
     ['LLM integration', 'capgemini'],
     ['RAG pipelines', 'capgemini'],
-    ['AI services', 'capgemini nexmedia'],
   ]],
-  ['Integrations', [
+  ['Payments', [
     ['PayPal', 'nexmedia freelance'],
     ['Paymob', 'nexmedia freelance'],
     ['Stripe', 'freelance'],
-    ['Third-party APIs', 'capgemini'],
   ]],
 ];

@@ -95,7 +95,7 @@
   content: "answer sent"; position: absolute; top: 0; bottom: -18px; left: calc(var(--label) + (100% - var(--label)) * var(--cut)); padding-left: 6px; border-left: 1.500px dashed var(--mute);
   display: flex; align-items: flex-end; font-size: .8125rem; line-height: 1; font-stretch: 88%; color: var(--mute);
 }
-.say { margin-top: 12px; min-height: 4.35em; line-height: 1.45; text-wrap: pretty; }
+.say { margin-top: 12px; min-height: 2.9em; line-height: 1.45; text-wrap: pretty; }
 .controls { display: flex; align-items: center; gap: 8px; }
 .trace .controls { margin-top: 12px; }
 .trace .controls .label { margin-left: 8px; }
@@ -106,12 +106,8 @@
 .inspector-head { display: flex; flex-direction: column-reverse; gap: 18px; }
 .inspector h3 { font-size: 2rem; line-height: 1.02; font-weight: 720; font-stretch: 110%; letter-spacing: -.03em; outline: none; }
 .inspector .job { margin-top: 12px; font-size: 1.125rem; line-height: 1.42; text-wrap: pretty; }
-.inside { margin-top: 18px; border-top: 1px solid var(--line-2); }
-.inside li { padding: 8px 0 9px 20px; border-bottom: 1px solid var(--line); font-weight: 540; line-height: 1.25; background: linear-gradient(var(--acc), var(--acc)) 2px 50% / 8px 8px no-repeat; }
-.inspector .note { margin-top: 12px; color: var(--mute); font-size: .9375rem; line-height: 1.45; }
 .inspector dl { margin-top: 18px; display: grid; gap: 3px; font-size: .9875rem; line-height: 1.45; }
 .inspector dt { font-weight: 620; }
-.inspector dt ~ dt { margin-top: 12px; }
 .inspector dd { color: var(--soft); }
 
 /* ---- Portrait and small screens ---- */
@@ -126,7 +122,6 @@
   .hero .cta .solid { flex: 1 0 100%; }
   .status { grid-row: 2; margin-top: 10px; font-size: .875rem; align-self: start; }
   .status div { grid-template-columns: 104px auto; padding-block: 2px; }
-  .status div:nth-child(n+4) { display: none; }
 }
 @media (max-width: 899px) {
   .explorer { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: calc(var(--bar) + 20px) 40px; }
@@ -144,7 +139,7 @@
   .tag::after { display: none; }
   .trace { order: 6; margin-top: 12px; background: #0d0f13; }
   .model-note { order: 7; }
-  .say { min-height: 5.8em; }
+  .say { min-height: 2.9em; }
   .inspector { position: fixed; z-index: 40; inset: auto 0 0; max-height: 56svh; padding: 18px var(--gutter) 28px; background: var(--panel); box-shadow: 0 -1px 0 var(--line-2), 0 -30px 60px #000c; animation-name: raise; }
   @keyframes raise { from { transform: translateY(40%); opacity: 0; } }
   .inspector-head { flex-direction: row; justify-content: space-between; align-items: center; }
@@ -154,6 +149,6 @@
   .hint { margin-top: 10px; font-size: 1rem; }
   .requests, .trace { margin-top: 14px; }
   .trace { padding-block: 12px; }
-  .say { margin-top: 8px; min-height: 4.3em; }
+  .say { margin-top: 8px; min-height: 2.9em; }
   .model-note { margin-top: 8px; }
 }

@@ -154,9 +154,7 @@ function inspect(id, focus = false) {
           h('button', { class: 'key small icon', type: 'button', 'aria-label': 'Next component', onclick: () => step(1) }, icon('next')),
           h('button', { class: 'key small icon', type: 'button', 'aria-label': 'Close details', onclick: () => inspect(null, true) }, icon('close')))),
       h('p', { class: 'job', text: c.job }),
-      h('ul', { class: 'inside', 'aria-label': 'Inside' }, c.inside.map(text => h('li', { text }))),
-      h('p', { class: 'note', text: c.note }),
-      h('dl', {}, h('dt', { text: 'When it fails' }), h('dd', { text: c.fails }), h('dt', { text: 'Where I have used it' }), h('dd', { text: c.used })));
+      h('dl', {}, h('dt', { text: 'Where I have used it' }), h('dd', { text: c.used })));
     if (focus) $('h3', panel).focus({ preventScroll: true });
   } else if (focus && before) { tagbox.classList.add('on'); tags.get(before).focus({ preventScroll: true }); }   // hidden labels cannot take focus
   nudge(1.6);
@@ -200,7 +198,6 @@ const player = {
       scene.clear();
       scene.routes = new Set(step.go.map(id => id.replace('-', '')));
       scene.quiet = true;
-      scene.ajar = step.open ?? null;
       if (moving && step.go.length) scene.send(step.go, { time: this.move, smooth: true });
       if (step.work) scene.work(step.work, this.move + 1.4);
     }
@@ -223,7 +220,6 @@ const player = {
     if (this.t >= this.move && (was < this.move || was === this.move)) {
       const answered = this.sc.steps.slice(0, this.i + 1).some(s => s.done) || (last && !this.sc.steps.some(s => s.done));
       if (answered && !result.textContent) result.textContent = `${this.sc.status} in ${this.sc.total} ms`;
-      if (scene && step.miss) scene.flash('cache', 0);
     }
     this.paint();
     if (!this.on || this.t < this.move + this.rest) return;

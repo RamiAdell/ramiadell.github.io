@@ -1,13 +1,13 @@
-// Interactive system diagrams: HTML nodes over SVG wires, with packets that travel along them.
+// System diagrams for the projects: HTML nodes over SVG wires, with packets that travel along them.
 //
 // Spec: { nodes: { id: [label, type, [x, y], note, options] }, edges: [[a, b, options]], boxes: { id: [label, [members], options] } }
-// Positions are percentages of the board. Narrow boards swap the axes, unless the spec says keep or a node has options.tall.
-// Edge options: how (h, v, hv, vh: shape of the route), tall (the same on narrow boards, '' = automatic), arrow (a or b), gate, ghost.
+// Positions are percentages of the board. Narrow boards swap the axes, unless a node has options.tall.
+// Edge options: how (h, v, hv, vh: shape of the route), tall (the same on narrow boards, '' = automatic), arrow (a or b), gate.
 //
 // Travel strings describe movement: "client>api>db" goes along two wires. The sign says what is moving:
 //   >  request     *  event or message     ~  response or data     !  failure     name?  waits there first
 // Commas separate packets that leave together.
-import { h, s, set, clamp, mix, ease } from './dom.js';
+import { h, s, set, clamp, ease } from './dom.js';
 import { animate, still, wake } from './ticker.js';
 
 const KIND = { '>': 'req', '*': 'evt', '~': 'res', '!': 'err' };
@@ -17,7 +17,7 @@ export const parse = go => (go ?? '').split(',').filter(run => run.trim()).map(r
   return hops;
 });
 
-const SIZE = { node: [132, 54, 104, 48], port: [104, 40, 92, 38], store: [132, 58, 104, 52], fn: [136, 54, 108, 48], ext: [132, 54, 104, 48], client: [108, 54, 92, 44] };
+const SIZE = { node: [132, 54, 104, 48], store: [132, 58, 104, 52], client: [108, 54, 92, 44] };
 const swap = { h: 'v', v: 'h', hv: 'vh', vh: 'hv' };
 
 /** Orthogonal route between two rectangles, as points. how: h, v (Z shapes), hv, vh (L shapes). */
@@ -57,124 +57,66 @@ const shape = {
   err: () => s('path', { d: 'M-5-5 5 5M5-5-5 5' }),
 };
 
-export function diagram(host, { onnote, interactive = false } = {}) {
-  const bounds = s('g'), wires = s('g'), labels = s('g', { class: 'labels' }), packets = s('g');
-  const svg = s('svg', { 'aria-hidden': 'true' }, bounds, wires, labels, packets), layer = h('div', { class: 'nodes' });
-  host.classList.add('dg');
-  host.append(svg, layer);
-  let spec = null, W = 0, H = 0, tall = false, morph = 1, runs = [], boxes = new Map(), edges = [];
-  const nodes = new Map();
-
-  const target = id => {
-    const [, type = 'node', at, , o = {}] = spec.nodes[id], size = SIZE[type] ?? SIZE.node;
-    const px = (v, whole) => typeof v === 'string' ? parseFloat(v) / 100 * whole : v;
-    const given = tall ? o.tallSize ?? spec.tallSize : o.size ?? spec.size;
-    const w = Math.min(px(given?.[0] ?? (tall ? size[2] : size[0]), W), W), height = px(given?.[1] ?? (tall ? size[3] : size[1]), H);
-    const [x, y] = tall ? o.tall ?? (spec.keep ? at : [at[1], at[0]]) : at;
-    return { x: w / 2 + (W - w) * x / 100, y: height / 2 + (H - height) * y / 100, w, h: height };
-  };
+/** Draws spec inside host, which must be visible. onnote(id or null) fires when a part is pointed at or focused. */
+export function diagram(host, spec, onnote) {
+  const layer = h('div', { class: 'nodes' }), packets = s('g');
+  let W = 0, H = 0, tall = false, runs = [];
   const absent = id => tall && !!(spec.nodes[id]?.[4] ?? spec.boxes?.[id]?.[2])?.wideOnly;
-  const nearest = (map, r) => [...map.values()].map(n => n.now).filter(Boolean).sort((a, b) => Math.hypot(a.x - r.x, a.y - r.y) - Math.hypot(b.x - r.x, b.y - r.y))[0];
 
-  function show(next) {
-    const first = !spec;
-    spec = next; runs = []; packets.replaceChildren();
-    measure();
-    const old = new Map([...nodes].filter(([, n]) => n.now));
-    for (const [id, n] of nodes) if (!spec.nodes[id]) { nodes.delete(id); n.el.classList.add('out'); if (still()) n.el.remove(); else setTimeout(() => n.el.remove(), 260); }
-    for (const [id, [label, type = 'node', , note]] of Object.entries(spec.nodes)) {
-      let n = nodes.get(id);
-      if (!n) {
-        const el = h(interactive ? 'button' : 'div', { class: 'node fresh', type: interactive ? 'button' : null, 'data-id': id });
-        n = { el, from: null };
-        for (const [on, value] of [['pointerenter', id], ['focus', id], ['pointerleave', null], ['blur', null]]) el.addEventListener(on, () => onnote?.(value));
-        el.addEventListener('click', () => onnote?.(id));
-        el.addEventListener('animationend', e => { if (e.animationName === 'hit') el.classList.remove('hit'); });
-        nodes.set(id, n);
-        layer.append(el);
-      }
-      n.el.className = `node ${type}` + (n.now ? '' : ' fresh');
-      n.el.replaceChildren(h('b', { text: label }), h('em', { class: 'mark' }));
-      if (interactive) n.el.setAttribute('aria-label', note ? `${label}: ${note}` : label);
-      n.to = target(id);
-      n.from = n.now ?? (first ? null : nearest(old, n.to)) ?? n.to;
-    }
-    if (interactive) [...nodes.values()].forEach((n, i) => { n.el.tabIndex = i ? -1 : 0; layer.append(n.el); });
-    const outer = new Map(boxes);
-    boxes = new Map(Object.entries(spec.boxes ?? {}).map(([id, [label, members, o = {}]]) => {
-      const b = { label, members, o, el: s('path'), text: s('text', { text: label }), now: outer.get(id)?.now };
-      b.to = hull(b);
-      b.from = b.now ?? nearest(outer, b.to) ?? b.to;
-      return [id, b];
-    }));
-    bounds.replaceChildren(...[...boxes.values()].map(b => set(b.el, { class: `bound ${b.o.kind ?? ''}` })));
-    labels.replaceChildren(...[...boxes.values()].map(b => b.text));
-    edges = (spec.edges ?? []).map(([a, b, o = {}]) => ({ a, b, o, el: s('path'), tip: o.arrow ? s('path', { class: 'tip', d: 'M-8-4.5 0 0-8 4.5' }) : null, gate: o.gate ? s('rect', { class: 'breaker', x: -5, y: -5, width: 10, height: 10, rx: 2 }) : null }));
-    for (const e of edges) idle(e);
-    wires.replaceChildren(...edges.flatMap(e => [e.el, e.tip, e.gate].filter(Boolean)));
-    morph = first || still() ? 1 : 0;
-    paint();
-    requestAnimationFrame(() => { for (const n of nodes.values()) n.el.classList.remove('fresh'); });
-    wake();
+  const nodes = new Map(Object.entries(spec.nodes).map(([id, [label, type, , note]], i) => {
+    const el = h('button', { class: `node ${type}`, type: 'button', tabindex: i ? -1 : 0, 'aria-label': note ? `${label}: ${note}` : label }, h('b', { text: label }), h('em', { class: 'mark' }));
+    for (const [on, value] of [['pointerenter', id], ['focus', id], ['click', id], ['pointerleave', null], ['blur', null]]) el.addEventListener(on, () => onnote(value));
+    el.addEventListener('animationend', e => { if (e.animationName === 'hit') el.classList.remove('hit'); });
+    return [id, { el }];
+  }));
+  const boxes = new Map(Object.entries(spec.boxes ?? {}).map(([id, [label, members, o = {}]]) => [id, { members, o, el: s('path', { class: `bound ${o.kind ?? ''}` }), text: s('text', { text: label }) }]));
+  const edges = spec.edges.map(([a, b, o = {}]) => ({
+    a, b, o, el: s('path', { class: 'wire' }),
+    tip: o.arrow ? s('path', { class: 'tip', d: 'M-8-4.5 0 0-8 4.5' }) : null,
+    gate: o.gate ? s('rect', { class: 'breaker', x: -5, y: -5, width: 10, height: 10, rx: 2 }) : null,
+  }));
+  const svg = s('svg', { 'aria-hidden': 'true' }, s('g', {}, [...boxes.values()].map(b => b.el)), s('g', {}, edges.flatMap(e => [e.el, e.tip, e.gate])), s('g', { class: 'labels' }, [...boxes.values()].map(b => b.text)), packets);
+  layer.append(...[...nodes.values()].map(n => n.el));
+  host.classList.add('dg');
+  host.style.setProperty('--rows', spec.rows);
+  host.append(svg, layer);
+
+  // ---- Layout ----
+  function rect(id) {
+    const [, type, at, , o = {}] = spec.nodes[id], size = SIZE[type] ?? SIZE.node;
+    const px = (v, whole) => typeof v === 'string' ? parseFloat(v) / 100 * whole : v;
+    const given = tall ? o.tallSize ?? spec.tallSize : o.size;
+    const w = Math.min(px(given?.[0] ?? (tall ? size[2] : size[0]), W), W), height = px(given?.[1] ?? (tall ? size[3] : size[1]), H);
+    const [x, y] = tall ? o.tall ?? [at[1], at[0]] : at;
+    return { x: w / 2 + (W - w) * x / 100, y: height / 2 + (H - height) * y / 100, w, h: height };
   }
-
   /** Rectangle around a box's members, kept inside the board. */
   function hull({ members, o }) {
-    const all = members.filter(id => !absent(id)).map(id => spec.nodes[id] ? target(id) : boxesTo(id));
-    const [px, py] = (tall ? o.tallPad : null) ?? o.pad ?? [16, 16], head = o.side ? tall ? 16 : 0 : o.head ?? 20;
+    const all = members.filter(id => !absent(id)).map(rect), [px, py] = (tall ? o.tallPad : null) ?? o.pad, top = o.head ?? 20;
     const x0 = Math.max(1, Math.min(...all.map(r => r.x - r.w / 2)) - px), x1 = Math.min(W - 1, Math.max(...all.map(r => r.x + r.w / 2)) + px);
-    const y0 = Math.max(1, Math.min(...all.map(r => r.y - r.h / 2)) - py - head), y1 = Math.min(H - 1, Math.max(...all.map(r => r.y + r.h / 2)) + py);
+    const y0 = Math.max(1, Math.min(...all.map(r => r.y - r.h / 2)) - py - top), y1 = Math.min(H - 1, Math.max(...all.map(r => r.y + r.h / 2)) + py);
     return { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
   }
-  const boxesTo = id => { const [label, members, o = {}] = spec.boxes[id]; return hull({ label, members, o }); };
-
-  function measure() {
-    const r = host.getBoundingClientRect();
-    tall = r.width < (spec?.wide ?? 660);
-    host.classList.toggle('tall', tall);
-    host.style.setProperty('--rows', spec?.rows ?? 5);
-    // Zero while the host is not in the document yet. The resize observer brings the real size.
-    const c = getComputedStyle(host), px = side => parseFloat(c['padding' + side]) || 0;
-    W = Math.max(0, host.clientWidth - px('Left') - px('Right'));
-    H = Math.max(0, host.clientHeight - px('Top') - px('Bottom'));
-    set(svg, { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
-  }
   function layout() {
-    if (!spec) return;
-    measure();
-    for (const [id, n] of nodes) n.to = n.from = target(id);
-    for (const b of boxes.values()) b.to = b.from = hull(b);
-    morph = 1;
-    paint();
-  }
-  new ResizeObserver(layout).observe(host);
-
-  function paint() {
-    const t = ease(morph), at = (a, b) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), h: mix(a.h, b.h, t) });
+    if (!host.clientWidth) return;      // behind another tab
+    tall = host.clientWidth < 660;
+    host.classList.toggle('tall', tall);
+    W = host.clientWidth; H = host.clientHeight;
+    set(svg, { viewBox: `0 0 ${W} ${H}`, width: W, height: H });
     for (const [id, n] of nodes) {
-      const r = n.now = at(n.from, n.to);
+      const r = n.at = rect(id);
       n.el.hidden = absent(id);
       n.el.style.cssText = `width:${r.w}px;height:${r.h}px;transform:translate(${r.x - r.w / 2}px,${r.y - r.h / 2}px)`;
     }
     for (const [id, b] of boxes) {
+      const r = b.at = hull(b), x = r.x - r.w / 2, y = r.y - r.h / 2, k = 10;
       b.el.style.display = b.text.style.display = absent(id) ? 'none' : '';
-      const r = b.now = at(b.from, b.to), x = r.x - r.w / 2, y = r.y - r.h / 2, k = 10;
-      if (b.o.kind === 'hex') {
-        const c = tall ? [[.5, 0], [1, .2], [1, .8], [.5, 1], [0, .8], [0, .2]] : [[0, .5], [.17, 0], [.83, 0], [1, .5], [.83, 1], [.17, 1]];
-        b.el.setAttribute('d', 'M' + c.map(([u, v]) => `${x + u * r.w} ${y + v * r.h}`).join('L') + 'Z');
-        set(b.text, { x: r.x, y: tall ? y + r.h * .93 : y + 19, 'text-anchor': 'middle' });
-      } else {
-        b.el.setAttribute('d', `M${x + k} ${y}h${r.w - 2 * k}q${k} 0 ${k} ${k}v${r.h - 2 * k}q0 ${k} ${-k} ${k}h${2 * k - r.w}q${-k} 0 ${-k} ${-k}v${2 * k - r.h}q0 ${-k} ${k} ${-k}z`);
-        const beside = b.o.side && !tall;
-        set(b.text, { x: beside ? x + r.w - 12 : x + 12, y: beside ? r.y + 5 : y + (tall ? 15 : 17), 'text-anchor': beside ? 'end' : 'start' });
-      }
+      b.el.setAttribute('d', `M${x + k} ${y}h${r.w - 2 * k}q${k} 0 ${k} ${k}v${r.h - 2 * k}q0 ${k} ${-k} ${k}h${2 * k - r.w}q${-k} 0 ${-k} ${-k}v${2 * k - r.h}q0 ${-k} ${k} ${-k}z`);
+      set(b.text, { x: x + 12, y: y + (tall ? 15 : 17) });
     }
-    const rect = id => nodes.get(id)?.now ?? boxes.get(id)?.now;
+    const end = id => (nodes.get(id) ?? boxes.get(id)).at;
     for (const e of edges) {
-      const how = tall ? e.o.tall ?? (spec.keep ? e.o.how : swap[e.o.how]) : e.o.how, a = rect(e.a), b = rect(e.b);
-      if (!a || !b) throw Error(`Edge ${e.a}-${e.b} has no end`);
-      if (absent(e.a) || absent(e.b)) { e.el.setAttribute('d', 'M0 0'); e.length = 0; continue; }
-      const points = route(a, b, how);
+      const points = route(end(e.a), end(e.b), tall ? e.o.tall ?? swap[e.o.how] : e.o.how);
       e.el.setAttribute('d', curve(points));
       e.length = e.el.getTotalLength();
       if (e.tip) {
@@ -185,71 +127,58 @@ export function diagram(host, { onnote, interactive = false } = {}) {
     }
   }
 
-  function idle(e) { e.el.setAttribute('class', e.o.ghost ? 'wire ghost' : 'wire'); e.tip?.classList.remove('on'); }
+  // ---- Movement ----
   const wireOf = (a, b) => {
-    const e = edges.find(e => e.a === a && e.b === b), back = e ? null : edges.find(e => e.a === b && e.b === a);
-    if (!e && !back) throw Error(`No wire between ${a} and ${b}`);
-    return { edge: e ?? back, back: !e };
+    const edge = edges.find(e => e.a === a && e.b === b);
+    return edge ? { edge, back: false } : { edge: edges.find(e => e.a === b && e.b === a), back: true };
   };
   const pulse = id => {
     const el = nodes.get(id)?.el;
     if (!el) return;
     el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
   };
-
-  /** Runs one travel string. onhop(id) fires at every arrival, ondone() when all of its packets are in.
-   *  side: a background packet that neither clears nor highlights the current route. */
-  function travel(go, { onhop, ondone, speed = 1, wait = 1.5, side = false } = {}) {
-    if (!side) clear();
-    const parsed = parse(go), group = { left: parsed.length, onhop, ondone, speed, wait, side };
-    if (!side) for (const hops of parsed) for (const hop of hops) { const w = wireOf(hop.a, hop.b); w.edge.el.classList.add('on', hop.kind); w.edge.tip?.classList.add('on'); }
-    if (still() && !item.forced) {
-      for (const hops of parsed) { hops.forEach(hop => onhop?.(hop.b)); pulse(hops[hops.length - 1].b); }
-      return ondone?.();
-    }
-    if (!parsed.length) return ondone?.();
+  /** Runs one travel string. ondone() fires when all of its packets are in. */
+  function travel(go, ondone) {
+    clear();
+    const parsed = parse(go), group = { left: parsed.length, ondone };
+    for (const hop of parsed.flat()) { const { edge } = wireOf(hop.a, hop.b); edge.el.classList.add(hop.kind); edge.tip?.classList.add('on'); }
+    if (still()) { for (const hops of parsed) pulse(hops[hops.length - 1].b); return ondone?.(); }
     for (const hops of parsed) runs.push({ hops, group, i: 0, u: 0, hold: 0, el: null });
     wake();
   }
   function clear() {
-    runs = runs.filter(run => run.group.side || run.el?.remove());
-    for (const e of edges) idle(e);
+    runs = []; packets.replaceChildren();
+    for (const e of edges) { e.el.setAttribute('class', 'wire'); e.tip?.classList.remove('on'); }
     for (const n of nodes.values()) n.el.classList.remove('waiting');
   }
-
-  function tick(dt) {
-    if (morph < 1) { morph = Math.min(1, morph + dt / .7); paint(); if (morph < 1) return; }
-    if (!runs.length) return;
+  animate(host, dt => {
     for (const run of runs) {
       const hop = run.hops[run.i];
       if (!hop) continue;
-      if (run.hold > 0) { run.hold -= dt; if (run.hold <= 0) { nodes.get(run.at).el.classList.remove('waiting'); } continue; }
+      if (run.hold > 0) { run.hold -= dt; if (run.hold <= 0) nodes.get(run.at).el.classList.remove('waiting'); continue; }
       const { edge, back } = wireOf(hop.a, hop.b);
       if (!run.el) { run.el = s('g', { class: `packet ${hop.kind}` }, shape[hop.kind]()); packets.append(run.el); }
-      run.u = Math.min(1, run.u + dt * run.group.speed / clamp(edge.length / 330, .42, 1.15));
+      run.u = Math.min(1, run.u + dt / clamp(edge.length / 330, .42, 1.15));
       const d = ease(run.u) * edge.length, p = edge.el.getPointAtLength(back ? edge.length - d : d), q = edge.el.getPointAtLength(clamp(back ? edge.length - d - 1 : d + 1, 0, edge.length));
       run.el.setAttribute('transform', `translate(${p.x} ${p.y})` + (hop.kind === 'evt' && Math.hypot(q.x - p.x, q.y - p.y) > .2 ? ` rotate(${Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI})` : ''));
       if (run.u < 1) continue;
       run.el.remove(); run.el = null; run.u = 0; run.i++;
       pulse(hop.b);
-      run.group.onhop?.(hop.b);
-      if (hop.wait) { run.hold = run.group.wait; run.at = hop.b; nodes.get(hop.b)?.el.classList.add('waiting'); }
+      if (hop.wait) { run.hold = 1.5; run.at = hop.b; nodes.get(hop.b).el.classList.add('waiting'); }
     }
     const finished = runs.filter(run => !run.hops[run.i] && run.hold <= 0);
     runs = runs.filter(run => !finished.includes(run));
     for (const { group } of finished) if (--group.left === 0) group.ondone?.();
-  }
-  const item = animate(host, tick);
+  });
 
+  layout();
+  new ResizeObserver(layout).observe(host);
   return {
-    show, travel, clear, item, pulse,
-    /** Small state label on a node, such as "pending". */
-    mark(id, text) { const el = nodes.get(id)?.el; if (el) { el.querySelector('.mark').textContent = text ?? ''; el.classList.toggle('marked', !!text); } },
-    unmark() { for (const n of nodes.values()) { n.el.classList.remove('marked', 'down', 'lit'); n.el.querySelector('.mark').textContent = ''; } },
-    lit(id) { for (const [key, n] of nodes) n.el.classList.toggle('lit', key === id); },
-    down(id, on = true) { nodes.get(id)?.el.classList.toggle('down', on); },
-    node: id => nodes.get(id)?.el,
-    get tall() { return tall; },
-    stop() { item.stop(); },
+    travel, clear,
+    /** Small state label on a node, such as "breaker open". */
+    mark(id, text) { const { el } = nodes.get(id); el.querySelector('.mark').textContent = text; el.classList.add('marked'); },
+    unmark() { for (const { el } of nodes.values()) { el.classList.remove('marked', 'down', 'lit'); el.querySelector('.mark').textContent = ''; } },
+    lit(id) { for (const [key, { el }] of nodes) el.classList.toggle('lit', key === id); },
+    down(id) { nodes.get(id).el.classList.add('down'); },
   };
 }

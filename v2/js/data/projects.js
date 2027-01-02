@@ -19,9 +19,8 @@ export const projects = {
     edges: [['api', 'mods'], ['admin', 'mods'], ['reports', 'mods'], ['admin', 'reports'], ['mods', 'mysql'],
       ['grand', 'breeders', { arrow: 'b' }], ['breeders', 'hatchery', { arrow: 'b' }], ['hatchery', 'broilers', { arrow: 'b', how: 'h', tall: 'v' }], ['hatchery', 'layers', { arrow: 'b', how: 'h', tall: 'v' }]],
     flows: [
-      ['The business', ['grand*breeders*hatchery*broilers,grand*breeders*hatchery*layers'], 'The modules follow the birds: grandparents, breeders, hatchery, then broilers for meat or layers for eggs.'],
-      ['A request', ['api>mods>mysql~mods~api'], 'A request reaches the module that owns the rule, and only that one changes its records.'],
-      ['A report', ['admin>reports>mods>mysql~mods~reports~admin'], 'A report collects from several modules at once, through shared aggregation logic instead of one more special query.'],
+      ['The business', ['grand*breeders*hatchery*broilers,grand*breeders*hatchery*layers'], 'The modules follow the birds, from grandparents to meat or eggs.'],
+      ['A report', ['admin>reports>mods>mysql~mods~reports~admin'], 'One report reads several modules through shared aggregation logic.'],
     ],
   },
   blackcat: {
@@ -39,9 +38,8 @@ export const projects = {
     },
     edges: [['customers', 'api'], ['vendors', 'api'], ['admins', 'api'], ['api', 'pricing'], ['api', 'chat'], ['api', 'pg'], ['api', 'work'], ['work', 'notify']],
     flows: [
-      ['A price', ['customers>api>pricing~api~customers'], 'A customer picks options and a quantity. The engine adds what the options cost, applies the tier, and the total changes while they choose.'],
-      ['A new vendor', ['vendors>api>pg', 'admins>api>pg~api~admins'], 'A vendor signs up and sends documents. An admin verifies them, and only then can the vendor sell.'],
-      ['A message', ['customers>api>chat', 'api*work*notify'], 'A message is stored with its order, attachments included, and the other side gets a notification.'],
+      ['A price', ['customers>api>pricing~api~customers'], 'The total updates while the customer picks options and a quantity.'],
+      ['A new vendor', ['vendors>api>pg', 'admins>api>pg~api~admins'], 'A vendor sends documents. An admin verifies them before the first sale.'],
     ],
   },
   nexmedia: {
@@ -59,9 +57,8 @@ export const projects = {
     boxes: { flask: ['Flask services', ['captions', 'translation', 'tools'], { pad: [18, 14], tallPad: [6, 8] }] },
     edges: [['browser', 'nginx'], ['nginx', 'django'], ['pay', 'nginx'], ['django', 'pg'], ['django', 'captions', { how: 'h', tall: 'v', gate: true }], ['django', 'translation', { gate: true }], ['django', 'tools', { how: 'h', tall: 'v', gate: true }]],
     flows: [
-      ['Caption a video', ['browser>nginx>django>captions~django~nginx~browser'], 'Django knows the account and its plan. It calls the one service this job needs, over REST.'],
-      ['A tool breaks', ['browser>nginx>django>translation?!django~nginx~browser', 'browser>nginx>django>captions~django~nginx~browser'], 'Translation stops answering. The circuit breaker on that call opens, and captions keep working.', { down: 'translation', mark: { translation: 'breaker open' } }],
-      ['A payment', ['pay*nginx*django>pg'], 'The provider knows first whether a subscription is active. A webhook tells Django, and Django updates the account.'],
+      ['Caption a video', ['browser>nginx>django>captions~django~nginx~browser'], 'Django knows the account and its plan, and calls the one service this job needs.'],
+      ['A tool breaks', ['browser>nginx>django>translation?!django~nginx~browser', 'browser>nginx>django>captions~django~nginx~browser'], 'Translation stops answering, its breaker opens, and captions keep working.', { down: 'translation', mark: { translation: 'breaker open' } }],
     ],
   },
   banking: {
@@ -80,9 +77,8 @@ export const projects = {
     },
     edges: [['client', 'nginx'], ['nginx', 'api'], ['api', 'pg', { how: 'h', tall: '' }], ['api', 'mail'], ['api', 'rabbit'], ['beat', 'rabbit'], ['rabbit', 'worker'], ['worker', 'pg', { tall: 'h' }], ['worker', 'mail', { how: 'hv', tall: 'h' }], ['worker', 'redis', { how: 'hv', tall: '' }], ['flower', 'worker', { how: 'hv', tall: '' }]],
     flows: [
-      ['A transfer', ['client>nginx>api>pg~api~nginx~client', 'client>nginx>api>mail', 'client>nginx>api>pg~api~nginx~client'], 'Three requests: the details, then a security question, then a code that arrived by email. Only the last one moves money.'],
-      ['A statement', ['client>nginx>api*rabbit,api~nginx~client', 'rabbit*worker>pg~worker>mail,worker~redis'], 'The request only leaves a task and returns. The worker collects the transactions, renders a PDF and sends it by email.'],
-      ['Scheduled jobs', ['beat*rabbit*worker>pg~worker>mail'], 'Nobody has to be online. The worker adds daily interest to savings accounts and looks for unusual activity.'],
+      ['A transfer', ['client>nginx>api>pg~api~nginx~client', 'client>nginx>api>mail', 'client>nginx>api>pg~api~nginx~client'], 'Details, a security question, then a code by email. Only then does money move.'],
+      ['A statement', ['client>nginx>api*rabbit,api~nginx~client', 'rabbit*worker>pg~worker>mail,worker~redis'], 'The request returns at once. A worker renders the PDF and emails it.'],
     ],
   },
   bigrs: {
@@ -108,8 +104,8 @@ export const projects = {
     },
     edges: [['dev', 'jenkins'], ['jenkins', 'ecr', { how: 'vh', tall: '' }], ['ecr', 'updater'], ['updater', 'repo', { how: 'h', tall: '' }], ['repo', 'argo'], ['argo', 'app'], ['visitor', 'lb'], ['lb', 'ingress'], ['ingress', 'front'], ['front', 'back'], ['back', 'redis'], ['back', 'rds']],
     flows: [
-      ['A commit', ['dev>jenkins>ecr~updater>repo~argo>app'], 'Jenkins builds an image and pushes it. Image Updater writes the new tag to Git, and Argo CD rolls out whatever Git says.'],
-      ['A visitor', ['visitor>lb>ingress>front>back>redis~back>rds~back~front~ingress~lb~visitor'], 'Traffic enters through one load balancer. The database is managed by AWS and lives outside the cluster.'],
+      ['A commit', ['dev>jenkins>ecr~updater>repo~argo>app'], 'Every new image tag goes back into Git, and Argo CD rolls out whatever Git says.'],
+      ['A visitor', ['visitor>lb>ingress>front>back>redis~back>rds~back~front~ingress~lb~visitor'], 'One load balancer in front, a managed database outside the cluster.'],
     ],
   },
 };

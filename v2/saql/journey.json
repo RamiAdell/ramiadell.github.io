@@ -4,11 +4,9 @@
   {"stage": "background job", "click": "#requests [data-id='job']", "wait": "#requests [data-id='job'][aria-checked=true]"},
   {"stage": "open a component", "click": "#tags span >> nth=3", "wait": "#inspector h3"},
   {"stage": "close it", "click": "#inspector [aria-label='Close details']", "gone": "#inspector h3"},
-  {"stage": "architecture lab", "goto": "#architecture", "wait": "#architecture .node"},
-  {"stage": "system design", "goto": "#system-design", "wait": "#system-design canvas"},
   {"stage": "projects", "goto": "#projects", "wait": "#poultrysync .node"},
+  {"stage": "another project", "click": "#tab-banking", "wait": "#banking .node"},
   {"stage": "toolbox", "goto": "#toolbox", "click": "#patch .cat >> nth=1", "wait": "#patch .cat.hot"},
-  {"stage": "principles", "goto": "#principles", "click": "#rules button >> nth=0", "wait": "#rules li.on p"},
-  {"stage": "journey", "goto": "#journey", "wait": "#e-capgemini"},
+  {"stage": "experience", "goto": "#journey", "wait": "#e-capgemini"},
   {"stage": "contact", "goto": "#contact", "wait": "#form button", "live": "#gate canvas"}
 ]

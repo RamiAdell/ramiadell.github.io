@@ -29,7 +29,7 @@ function createScene(canvas) {
   const power = each(0), hit = each(0), over = each(0), open = each(0), traces = Object.keys(view.paths);
   const glow = Object.fromEntries(traces.map(id => [id, 1]));
   const lanes = [0, .4, .7], rotors = [{ angle: 0, speed: 0, busy: 0 }, { angle: .1, speed: 0, busy: 0 }, { angle: .2, speed: 0, busy: 0 }];
-  const scene = { hovered: null, opened: null, ajar: null, routes: new Set(), quiet: false, view: () => view };
+  const scene = { hovered: null, opened: null, routes: new Set(), quiet: false, view: () => view };
   let runs = [], time = 0, focus = 0, focused = null, booting = null, scale = 1;
 
   // ---- Packets ----
@@ -98,7 +98,7 @@ function createScene(canvas) {
     for (const id of order) {
       hit[id] *= Math.exp(-2.4 * dt);
       over[id] = damp(over[id], scene.hovered === id ? 1 : 0, 10, dt);
-      const goal = scene.opened === id || scene.ajar === id ? 1 : 0;
+      const goal = scene.opened === id ? 1 : 0;
       open[id] = clamp(open[id] + Math.sign(goal - open[id]) * Math.min(Math.abs(goal - open[id]), dt / .85));
     }
     for (const id of traces) glow[id] = damp(glow[id], scene.routes.has(id) ? 2.3 : scene.quiet ? .5 : 1, 6, dt);
@@ -114,7 +114,7 @@ function createScene(canvas) {
 
   /** Skips every transition to its end. Used when motion is off. */
   scene.settle = () => {
-    for (const id of order) { hit[id] = 0; over[id] = scene.hovered === id ? 1 : 0; open[id] = scene.opened === id || scene.ajar === id ? 1 : 0; }
+    for (const id of order) { hit[id] = 0; over[id] = scene.hovered === id ? 1 : 0; open[id] = scene.opened === id ? 1 : 0; }
     for (const id of traces) glow[id] = scene.routes.has(id) ? 2.3 : scene.quiet ? .5 : 1;
     if (scene.opened) focused = scene.opened;
     focus = scene.opened ? 1 : 0;

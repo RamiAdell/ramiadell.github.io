@@ -7,25 +7,23 @@ clearTimeout(window.bootTimer);
 startSystem();
 
 // ---- Sections load after the first screen, in page order, so nothing competes with the 3D model. ----
-const sections = ['lab', 'design', 'projects', 'toolbox', 'principles', 'contact'];
+const sections = ['projects', 'toolbox', 'contact'];
 let all = null;
-const loadAll = () => all ??= sections.reduce((before, name) => before.then(() => import(`./sections/${name}.js`)).then(m => m.start()).catch(error => console.error(name, error)), Promise.resolve()).then(measure);
+const loadAll = () => all ??= sections.reduce((before, name) => before.then(() => import(`./sections/${name}.js`)).then(m => m.start()).catch(error => { console.error(name, error); document.documentElement.classList.remove('js'); }), Promise.resolve()).then(measure);
 const idle = window.requestIdleCallback ?? (fn => setTimeout(fn, 300));
 addEventListener('load', () => idle(loadAll, { timeout: 1500 }));
 addEventListener('scroll', loadAll, { once: true, passive: true });
 
 // A jump past a section that is still loading would land in the wrong place, so jumps wait for the full layout.
 function goTo(target, behavior) {
-  // Project sheets are sticky. While one is stuck it reports that place, so measure it at rest.
-  target.style.position = 'static';
   const top = target.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(target).scrollMarginTop);
-  target.style.position = '';
   scrollTo({ top, behavior });
 }
 async function jump(hash, smooth) {
   const target = hash.length > 1 && document.getElementById(hash.slice(1));
   if (!target) return;
   await loadAll();
+  target.dispatchEvent(new Event('reveal', { bubbles: true }));      // a project behind another tab comes forward
   const behavior = smooth && !reduced() ? 'smooth' : 'instant';
   goTo(target, behavior);
   // Keyboard and screen reader users continue from where they landed.

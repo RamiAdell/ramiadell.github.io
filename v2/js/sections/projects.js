@@ -1,12 +1,26 @@
-// Case studies: every drawing plays its flows, and every part explains itself.
+// Projects: one sheet at a time behind tabs. Every drawing plays its flows, and every part explains itself.
 import { $, $$, h, rove } from '../core/dom.js';
 import { animate, onMotion, still } from '../core/ticker.js';
 import { diagram } from '../core/diagram.js';
 import { projects } from '../data/projects.js';
 
 export function start() {
-  for (const figure of $$('.drawing')) draw(figure, projects[figure.dataset.project]);
-  stack($$('.sheet'));
+  const root = $('#sheets'), sheets = $$('.sheet', root), drawn = new Set();
+  const tabs = sheets.map(sheet => h('button', { class: 'tab', type: 'button', role: 'tab', id: `tab-${sheet.id}`, 'aria-controls': sheet.id, onclick: () => open(sheet) },
+    h('strong', { text: $('h3', sheet).textContent }), h('span', { text: $('.what', sheet).textContent })));
+  const picker = h('div', { class: 'picker', role: 'tablist', 'aria-label': 'Projects' }, tabs);
+  rove(picker, tab => tab.click());
+
+  function open(sheet) {
+    sheets.forEach((one, i) => { const on = one === sheet; one.hidden = !on; tabs[i].setAttribute('aria-selected', on); tabs[i].tabIndex = on ? 0 : -1; });
+    // A drawing needs a size, so it is made when its sheet is first visible.
+    if (!drawn.has(sheet)) { drawn.add(sheet); const figure = $('.drawing', sheet); draw(figure, projects[figure.dataset.project]); }
+  }
+  for (const sheet of sheets) { sheet.setAttribute('role', 'tabpanel'); sheet.setAttribute('aria-labelledby', `tab-${sheet.id}`); sheet.removeAttribute('aria-label'); }
+  root.prepend(picker);
+  root.classList.add('ready');
+  root.addEventListener('reveal', e => { const sheet = e.target.closest('.sheet'); if (sheet) open(sheet); });
+  open(sheets[0]);
 }
 
 function draw(figure, { flows, label, ...spec }) {
@@ -15,8 +29,7 @@ function draw(figure, { flows, label, ...spec }) {
   const bank = h('div', { class: 'flows', role: 'radiogroup', 'aria-label': 'Flow to show' }, keys);
   figure.prepend(bank, host, note);
   let flow = 0, step = 0, pause = 0, moving = false, picked = false, pointed = null;
-  const dg = diagram(host, { interactive: true, onnote(id) { pointed = id; dg.lit(id); write(); } });
-  dg.show(spec);
+  const dg = diagram(host, spec, id => { pointed = id; dg.lit(id); write(); });
   rove(host, () => {});
   rove(bank, key => key.click());
 
@@ -39,16 +52,8 @@ function draw(figure, { flows, label, ...spec }) {
     const travels = flows[flow][1];
     if (step >= travels.length) return void select(picked ? flow : (flow + 1) % flows.length);
     moving = true;
-    dg.travel(travels[step], { ondone() { moving = false; mark(); pause = ++step < travels.length ? .35 : picked ? 2.6 : 4; } });
+    dg.travel(travels[step], () => { moving = false; mark(); pause = ++step < travels.length ? .35 : picked ? 2.6 : 4; });
   });
   onMotion(() => select(flow));
   select(0);
-}
-
-/** Sheets lie on top of each other: each one sticks where its last line is still visible, then the next covers it. */
-function stack(sheets) {
-  const place = () => { for (const s of sheets) s.style.setProperty('--stick', `${Math.min(80, innerHeight - s.offsetHeight - 20)}px`); };
-  const watch = new ResizeObserver(place);
-  sheets.forEach(s => watch.observe(s));
-  addEventListener('resize', place);
 }

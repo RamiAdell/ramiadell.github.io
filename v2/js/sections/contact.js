@@ -3,14 +3,6 @@ import { $, icon } from '../core/dom.js';
 import { contact } from './system.js';
 
 export function start() {
-  // The journey trace draws itself once, when it is first seen.
-  const scale = $('#scale');
-  if (scale.getBoundingClientRect().top > innerHeight) {
-    scale.classList.add('wait');
-    const once = new IntersectionObserver(([e]) => { if (e.isIntersecting) { scale.classList.remove('wait'); once.disconnect(); } }, { threshold: .4 });
-    once.observe(scale);
-  }
-
   const gate = $('#gate'), form = $('#form'), reply = $('#reply'), button = $('button', form), label = $('span', button), address = $('#copy').dataset.copy;
   new IntersectionObserver(([e]) => { if (e.isIntersecting) contact.enter(gate); else contact.leave(); }, { rootMargin: '80px 0px' }).observe(gate);
 
